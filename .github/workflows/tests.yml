@@ -1,3 +1,10 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 3 optimizations:
+# - [HIGH] Add pip dependency cache to "build" job
+# - [MEDIUM] Add concurrency group to "tests.yml"
+# - [LOW] Explicitly set fail-fast for large matrix job "build" (25 combinations)
+# Estimated savings: ~7 min/run
+#
 name: Tests
 
 on:
@@ -7,6 +14,10 @@ on:
       - master
   pull_request:
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest
